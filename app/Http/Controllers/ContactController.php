@@ -68,6 +68,9 @@ class ContactController extends Controller
 
         $status = "Thank you! Your appointment request has been sent. We'll contact you to confirm.";
 
+        // One-request flag: lets /thank-you open only right after a real submission.
+        $request->session()->flash('form_submitted', true);
+
         return $request->expectsJson()
             ? response()->json(['message' => $status])
             : redirect()->route('thank-you');
