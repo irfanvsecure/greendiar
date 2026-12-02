@@ -14,3 +14,13 @@ Route::get('/search', SearchController::class)->name('search');
 Route::view('/contact', 'contact')->name('contact');
 Route::view('/thank-you', 'thank-you')->name('thank-you');
 Route::post('/contact', [ContactController::class, 'store'])->name('contact.store')->middleware('throttle:5,1');
+
+Route::get('/sitemap.xml', function () {
+    $routes = ['home', 'about', 'services.index', 'privacy', 'terms', 'contact'];
+    if (config('site.show_projects')) {
+        $routes[] = 'projects';
+    }
+    $urls = array_map(fn ($r) => route($r), $routes);
+
+    return response()->view('sitemap', ['urls' => $urls])->header('Content-Type', 'application/xml');
+})->name('sitemap');

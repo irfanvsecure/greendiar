@@ -3,6 +3,8 @@
 @section('title', 'Thank You – ' . config('app.name'))
 @section('description', 'Thank you for your appointment request. Green Diar will contact you to confirm your site visit or quotation.')
 
+@section('robots', 'noindex, follow')
+
 @push('styles')
 <style>
   .thank-you-hero {

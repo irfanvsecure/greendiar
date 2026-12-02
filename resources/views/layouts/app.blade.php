@@ -12,6 +12,9 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>@yield('title', config('app.name') . ' – Technical & Landscaping Services')</title>
   <meta name="description" content="@yield('description', 'Green Diar Technical & Landscaping Services: landscaping, garden maintenance and house maintenance for residential and commercial properties.')">
+  <meta name="google-site-verification" content="D8ghZWaqgpiXcnPEJeon1q7jfyTkADlyKanbgJsnzug" />
+  <meta name="robots" content="@yield('robots', 'index, follow')">
+  <link rel="canonical" href="{{ url()->current() }}">
   <link rel="icon" type="image/png" href="{{ asset('assets/images/favicon.png') }}">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
