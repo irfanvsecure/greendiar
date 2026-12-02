@@ -3,6 +3,7 @@
 namespace App\Http\Controllers;
 
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Http;
 use Illuminate\Support\Facades\Log;
 use Illuminate\Support\Facades\Mail;
 use Illuminate\Validation\Rule;
@@ -49,6 +50,31 @@ class ContactController extends Controller
             . 'Address: ' . ($data['address'] ?? '-') . "\n"
             . "Preferred date: {$data['date']} at {$time}\n\n"
             . ($data['message'] ?? '');
+
+        // Save the lead to Google Sheets first so it is kept even if the email fails.
+        if (config('services.google_sheet.url')) {
+            try {
+                $res = Http::timeout(8)->asJson()->post(config('services.google_sheet.url'), [
+                    'secret' => config('services.google_sheet.secret'),
+                    'name' => $data['name'],
+                    'location' => $data['location'],
+                    'email' => $data['email'],
+                    'phone' => $data['phone'],
+                    'service' => $data['service'],
+                    'address' => $data['address'] ?? '',
+                    'date' => $data['date'],
+                    'time' => $time,
+                    'message' => $data['message'] ?? '',
+                ]);
+
+                // Apps Script answers 200 even on errors, so check its JSON reply.
+                if (! $res->json('ok')) {
+                    throw new \RuntimeException('Sheet webhook replied: ' . mb_substr($res->body(), 0, 200));
+                }
+            } catch (\Throwable $e) {
+                Log::error('Google Sheet save failed: ' . $e->getMessage());
+            }
+        }
 
         try {
             Mail::raw($body, function ($mail) use ($data) {

@@ -28,6 +28,12 @@ return [
         'region' => env('AWS_DEFAULT_REGION', 'us-east-1'),
     ],
 
+    // Google Sheet that receives every appointment form submission (Apps Script web app).
+    'google_sheet' => [
+        'url' => env('GOOGLE_SHEET_WEBHOOK_URL'),
+        'secret' => env('GOOGLE_SHEET_WEBHOOK_SECRET'),
+    ],
+
     'slack' => [
         'notifications' => [
             'bot_user_oauth_token' => env('SLACK_BOT_USER_OAUTH_TOKEN'),
